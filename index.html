@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ホームページ制作前ヒアリングシート</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<header>
+<h1 id="title"></h1>
+<p id="client" class="client" hidden></p>
+<div id="lead" class="lead"></div>
+</header>
+<form id="form" novalidate></form>
+<section id="result" tabindex="-1" hidden>
+<h2>ありがとうございます。この内容をお送りください</h2>
+<pre id="out"></pre>
+<button type="button" id="copy">回答をコピーする</button>
+<p id="copyMsg" class="msg" role="status"></p>
+<p id="after" class="hint"></p>
+</section>
+<noscript>このページを使うには、ブラウザのJavaScriptを有効にしてください。</noscript>
+</main>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
