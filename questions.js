@@ -42,6 +42,7 @@ const SHEET = {
           { v: 'どれも違う', sub: '下の欄でイメージを教えてください' },
         ]},
         { id: 'styleNote', label: 'イメージの補足', type: 'area', ph: '例：AとCの間。写真は多めがよい' },
+        { id: 'like', label: '好きなサイト（URLと、どこが好きか）', type: 'area' },
         { id: 'color', label: '使いたい色・会社の色', type: 'text', ph: '例：ロゴと同じ緑' },
       ]},
       { q: '細かい好みを、左右から選んでください', fields: [
@@ -69,7 +70,6 @@ const SHEET = {
     ]},
     { title: 'そのほか', questions: [
       { q: 'ほかにもご要望があれば教えてください', fields: [
-        { id: 'like', label: '好きなサイト（URLと、どこが好きか）', type: 'area' },
         { id: 'ng', label: '避けたい雰囲気や色', type: 'area', ph: '例：かわいすぎるのは避けたい' },
         { id: 'free', label: 'そのほか、ご自由に', type: 'area' },
       ]},
