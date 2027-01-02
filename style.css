@@ -36,8 +36,9 @@ textarea{resize:vertical}
 .opt>span{flex:1}
 .opt small{display:block;font-size:14px;line-height:1.6;color:var(--sub)}
 .styles{display:grid;gap:12px 32px}
-.styles svg{display:block;width:100%;margin-top:8px;border:1px solid var(--line)}
-.styles .opt:has(:checked) svg{outline:3px solid var(--key)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 0 -30px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.styles .opt:has(:checked) .shots{outline:3px solid var(--key);outline-offset:3px}
 .pair{margin:0 0 20px;padding:0;border:0;min-width:0}
 .pair legend{padding:0;margin-bottom:6px;font-weight:700}
 .pair div{display:grid;grid-template-columns:1fr 84px 1fr;gap:8px}

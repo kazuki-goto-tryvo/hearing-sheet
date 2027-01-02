@@ -2,14 +2,6 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const fields = SHEET.parts.flatMap(p => p.questions.flatMap(q => q.fields));
 
-// デザインイメージの絵（自作）
-const ART = {
-  trust: '<rect width="320" height="180" fill="#fff"/><rect x="14" y="11" width="46" height="8" fill="#1d6fc4"/><path d="M200 15h24m10 0h24m10 0h34" stroke="#9fb3c8" stroke-width="3"/><rect y="30" width="320" height="104" fill="#d9ebfb"/><circle cx="238" cy="72" r="21" fill="#f2cdb0"/><path d="M216 68c0-32 45-32 45 0-10-3-16-8-20-13-5 7-14 12-25 13z" fill="#4b3a33"/><path d="M196 134c2-28 20-38 42-38s40 10 42 38z" fill="#1d6fc4"/><path d="M230 96l8 13 8-13z" fill="#fff"/><path d="M20 60h120M20 78h92" stroke="#1b3a5c" stroke-width="9"/><rect x="20" y="98" width="70" height="18" rx="3" fill="#1d6fc4"/><path d="M20 150h80m20 0h80m20 0h80M20 162h56m44 0h56m44 0h56" stroke="#b9c9d8" stroke-width="4"/>',
-  cool: '<rect width="320" height="180" fill="#101a33"/><path d="M190 180L320 34v146z" fill="#2b6bff"/><path d="M250 180l70-79v79z" fill="#7fd4ff"/><path d="M14 15h34m212 0h46" stroke="#fff" stroke-width="4"/><text x="12" y="82" font-family="Arial,sans-serif" font-weight="700" font-size="44" fill="#fff">NEXT</text><text x="12" y="124" font-family="Arial,sans-serif" font-weight="700" font-size="44" fill="#fff">VISION</text><path d="M14 146h110M14 158h76" stroke="#8c9ac0" stroke-width="3"/>',
-  soft: '<rect width="320" height="180" fill="#fff8ef"/><circle cx="246" cy="84" r="62" fill="#ffd9c7"/><circle cx="186" cy="138" r="30" fill="#cfe8d5"/><circle cx="296" cy="146" r="20" fill="#ffe9a8"/><path d="M226 80h.1m38 0h.1" stroke="#7a5548" stroke-width="8" stroke-linecap="round"/><path d="M230 98q16 14 31 0" fill="none" stroke="#7a5548" stroke-width="4" stroke-linecap="round"/><path d="M22 54h112M22 74h84" stroke="#7a5548" stroke-width="9" stroke-linecap="round"/><path d="M22 96h96M22 108h70" stroke="#d6bfae" stroke-width="4" stroke-linecap="round"/><rect x="20" y="126" width="80" height="22" rx="11" fill="#ee8d6b"/>',
-  calm: '<rect width="320" height="180" fill="#f6f4ef"/><rect x="120" width="200" height="142" fill="#a59c8c"/><path d="M120 142V96l70-34 60 26 70-42v96z" fill="#6d6659"/><circle cx="270" cy="30" r="11" fill="#efe9dc"/><g font-family="\'Yu Mincho\',\'Hiragino Mincho ProN\',serif" font-size="19" fill="#2e2a24"><text x="74" y="44">静</text><text x="74" y="68">か</text><text x="74" y="92">な</text><text x="46" y="60">時</text><text x="46" y="84">間</text></g><path d="M120 160h90" stroke="#a59c8c" stroke-width="2"/>',
-};
-
 const choice = (f, type, v, extra = '') =>
   `<label class="opt"><input type="${type}" name="${f.id}" value="${esc(v)}"><span>${esc(v)}${extra}</span></label>`;
 
@@ -20,7 +12,7 @@ function control(f) {
       (f.max ? `<p class="hint" role="status"><b id="${f.id}-n">0</b> / ${f.max} 選択中</p>` : '');
   if (f.type === 'style')
     return `<div class="styles">${f.options.map(o => choice(f, 'radio', o.v,
-      `<small>${esc(o.sub)}</small>${o.art ? `<svg viewBox="0 0 320 180" aria-hidden="true">${ART[o.art]}</svg>` : ''}`)).join('')}</div>`;
+      `<small>${esc(o.sub)}</small>${o.art ? `<span class="shots">${[1, 2, 3, 4].map(i => `<img src="img/${o.art}${i}.webp" width="640" height="416" alt="" loading="lazy">`).join('')}</span>` : ''}`)).join('')}</div>`;
   if (f.type === 'pairs')
     return f.pairs.map(([name, a, b], i) => `<fieldset class="pair"><legend>${esc(name)}</legend><div>${[a, f.mid, b].map(v =>
       `<label><input type="radio" name="${f.id}-${i}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('')}</div></fieldset>`).join('');

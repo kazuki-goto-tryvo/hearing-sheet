@@ -1,5 +1,5 @@
 // 質問の内容はすべてこのファイルで変えられます。
-// type: text / email / tel / url / area（複数行）/ radio（1つ）/ check（複数。max で上限）/ pairs（左右の2択）/ style（絵つきの1択）
+// type: text / email / tel / url / area（複数行）/ radio（1つ）/ check（複数。max で上限）/ pairs（左右の2択）/ style（画像つきの1択。art の名前で img/名前1〜4.webp を表示）
 // 公開リポジトリなので、お客様の名前や打ち合わせの内容はここに書かないこと。社名は URL の ?name= で渡す。
 const SHEET = {
   title: 'ホームページ制作前ヒアリングシート',
@@ -32,7 +32,6 @@ const SHEET = {
         { id: 'target', label: 'いちばん来てほしい方', type: 'area', ph: '例：市内に住む30〜40代の子育て世代' },
         { id: 'contents', label: '載せたい内容（いくつでも）', type: 'check', options: ['サービス・商品の紹介', '料金', '実績・事例', 'お客様の声', 'スタッフ・代表の紹介', 'よくある質問', 'お知らせ・ブログ', '採用情報', '会社概要・アクセス'] },
         { id: 'contentsNote', label: 'ほかに載せたいもの', type: 'area' },
-        { id: 'lang', label: '言語', type: 'check', options: ['日本語', '英語', '中国語（簡体字）', '中国語（繁体字）', '韓国語', 'その他'] },
         { id: 'due', label: '公開したい時期', type: 'text', ph: '例：来年の春ごろ' },
       ]},
       { q: '御社の強みを3つ教えてください', hint: '短い言葉で大丈夫です。', fields: [
@@ -43,12 +42,12 @@ const SHEET = {
       ]},
     ]},
     { title: 'デザイン', questions: [
-      { q: 'デザインイメージは、どれが近いですか', hint: '絵は雰囲気の目安です。迷ったら、いちばん近いものを選んでください。', fields: [
+      { q: 'デザインイメージは、どれが近いですか', hint: '画像は雰囲気の見本です。迷ったら、いちばん近いものを選んでください。', fields: [
         { id: 'style', label: 'デザインイメージ', hideLabel: true, type: 'style', required: true, options: [
           { v: 'A 信頼・人', sub: '明るい青と人の写真。親しみやすく、きちんとした印象', art: 'trust' },
           { v: 'B スタイリッシュ', sub: '濃い色と大きな英字。洗練された、先進的な印象', art: 'cool' },
           { v: 'C やわらかい', sub: '淡い色と丸い形。やさしく、相談しやすい印象', art: 'soft' },
-          { v: 'D 上質・落ち着き', sub: '広い余白と明朝体。静かで、高級感のある印象', art: 'calm' },
+          { v: 'D 上質・落ち着き', sub: '落ち着いた色と明朝体。静かで、高級感のある印象', art: 'calm' },
           { v: 'いくつかの間', sub: '下の欄に「AとCの間」のようにお書きください' },
           { v: 'どれも違う', sub: '下の欄でイメージを教えてください' },
         ]},
