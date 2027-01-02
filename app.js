@@ -43,9 +43,10 @@ $('form').innerHTML = SHEET.parts.map(p => `<p class="part">${esc(p.title)}</p>`
 ).join('')).join('') + '<div class="send"><button type="submit">回答をまとめる</button></div>';
 $('title').textContent = SHEET.title;
 $('lead').innerHTML = SHEET.lead.map(b =>
-  (b.h ? `<h2>${esc(b.h)}</h2>` : '') +
-  (b.p || []).map(t => `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`).join('') +
-  (b.steps ? `<ol>${b.steps.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>` : '')
+  `<h2>${esc(b.h)}</h2>` +
+  (b.fig ? `<div class="fig">${FIG[b.fig]}</div>` : '') +
+  (b.steps ? `<ol>${b.steps.map(s => `<li>${FIG[s.fig]}<b>${esc(s.t)}</b>${s.now ? `<em>${esc(s.now)}</em>` : ''}</li>`).join('')}</ol>` : '') +
+  (b.p || []).map(t => `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`).join('')
 ).join('');
 $('after').textContent = SHEET.after;
 
