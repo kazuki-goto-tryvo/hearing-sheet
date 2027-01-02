@@ -42,7 +42,11 @@ $('form').innerHTML = SHEET.parts.map(p => `<p class="part">${esc(p.title)}</p>`
   `<section class="q"><h2><span>Q${++n}</span>${esc(q.q)}${q.fields.some(f => f.required && f.hideLabel) ? '<em class="req">必須</em>' : ''}</h2>${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ''}${q.fields.map(fieldHtml).join('')}</section>`
 ).join('')).join('') + '<div class="send"><button type="submit">回答をまとめる</button></div>';
 $('title').textContent = SHEET.title;
-$('lead').innerHTML = SHEET.lead.map(t => `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`).join('');
+$('lead').innerHTML = SHEET.lead.map(b =>
+  (b.h ? `<h2>${esc(b.h)}</h2>` : '') +
+  (b.p || []).map(t => `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`).join('') +
+  (b.steps ? `<ol>${b.steps.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>` : '')
+).join('');
 $('after').textContent = SHEET.after;
 
 // ?name=会社名 で宛名を出し、会社名欄にも入れておく

@@ -8,6 +8,11 @@ h1{margin:0;font-size:clamp(24px,6.4vw,32px);line-height:1.4;text-align:center;w
 .client{margin:8px 0 0;text-align:center;font-size:18px;font-weight:700;overflow-wrap:anywhere}
 .lead{margin-top:32px}
 .lead p{margin:0 0 12px}
+.lead h2{margin:36px 0 8px;word-break:auto-phrase}
+.lead ol{margin:0;padding:0;list-style:none;counter-reset:s;border-top:1px solid var(--line)}
+.lead li{display:grid;grid-template-columns:28px 1fr;padding:10px 0;border-bottom:1px solid var(--line);counter-increment:s}
+.lead li::before{content:counter(s);grid-row:span 2;color:var(--key);font-weight:700}
+.lead li span{grid-column:2;font-size:14px;color:var(--sub)}
 .part{margin:48px 0 0;padding-bottom:8px;border-bottom:2px solid var(--key);color:var(--key);font-weight:700}
 .q{padding:32px 0;border-bottom:1px solid var(--line)}
 .q:has(+.part),.q:has(+.send){border-bottom:0}
