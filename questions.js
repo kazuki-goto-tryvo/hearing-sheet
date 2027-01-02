@@ -22,9 +22,10 @@ const SHEET = {
   after: '押しただけでは送信されません。コピーした回答を、担当者とのメールやLINEなどに貼り付けてお送りください。直したいときは、上に戻って選び直し、もう一度「回答をまとめる」を押してください。',
   parts: [
     { title: '今回のホームページについて', questions: [
-      { q: '会社名・お名前を教えてください', hint: '「必須」以外は、空欄でも大丈夫です。', fields: [
+      { q: '御社について教えてください', hint: '「必須」以外は、空欄でも大丈夫です。', fields: [
         { id: 'company', label: '会社名・屋号', type: 'text', required: true, auto: 'organization' },
         { id: 'person', label: 'ご担当者名', type: 'text', auto: 'name' },
+        { id: 'business', label: '事業内容', type: 'area', ph: '例：住宅のリフォーム。水まわりの工事が中心' },
         { id: 'current', label: '今のホームページのURL（あれば）', type: 'url', ph: '例：https://example.com' },
       ]},
       { q: 'どんなホームページにしたいですか', hint: '決まっているところだけで大丈夫です。', fields: [
@@ -48,10 +49,9 @@ const SHEET = {
           { v: 'B スタイリッシュ', sub: '濃い色と大きな英字。洗練された、先進的な印象', art: 'cool' },
           { v: 'C やわらかい', sub: '淡い色と丸い形。やさしく、相談しやすい印象', art: 'soft' },
           { v: 'D 上質・落ち着き', sub: '落ち着いた色と明朝体。静かで、高級感のある印象', art: 'calm' },
-          { v: 'いくつかの間', sub: '下の欄に「AとCの間」のようにお書きください' },
           { v: 'どれも違う', sub: '下の欄でイメージを教えてください' },
         ]},
-        { id: 'styleNote', label: 'イメージの補足', type: 'area', ph: '例：AとCの間。写真は多めがよい' },
+        { id: 'styleNote', label: 'イメージの補足', type: 'area', ph: '例：Aに近いが、色はCのようにやわらかく' },
         { id: 'like', label: '好きなサイト（URLと、どこが好きか）', type: 'area' },
         { id: 'color', label: '使いたい色・会社の色', type: 'text', ph: '例：ロゴと同じ緑' },
       ]},
