@@ -6,18 +6,15 @@ body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 "Hiragino Sans","N
 header{max-width:640px;margin:0 auto;padding:56px 0 16px}
 h1{margin:0;font-size:clamp(24px,6.4vw,32px);line-height:1.4;text-align:center;word-break:auto-phrase}
 .client{margin:8px 0 0;text-align:center;font-size:18px;font-weight:700;overflow-wrap:anywhere}
-.lead{margin-top:32px}
-.lead{text-align:center}
-.lead p{margin:12px 0 0;word-break:auto-phrase}
-.lead p b{font-size:20px;line-height:1.6;color:var(--red)}
-.lead h2{margin:48px 0 16px;font-size:22px;word-break:auto-phrase}
-.fig svg{display:block;width:100%;max-width:480px;margin:0 auto}
-.lead ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 12px;margin:0;padding:0;list-style:none;counter-reset:s}
-.lead li{counter-increment:s;line-height:1.5}
-.lead li svg{display:block;width:100%;max-width:150px;margin:0 auto 8px}
-.lead li b{display:block;word-break:auto-phrase}
-.lead li b::before{content:counter(s) " ";color:var(--key)}
-.lead li em{display:block;color:var(--red);font-size:14px;font-style:normal;font-weight:700}
+.lead h2{margin:40px 0 16px;font-size:24px;word-break:auto-phrase}
+.lead p{margin:12px 0 0;font-size:18px;word-break:auto-phrase}
+.lead img{display:block;height:auto}
+.reason{width:100%;max-width:520px;margin:0 auto 20px}
+.lead ol{margin:0;padding:0;list-style:none}
+.lead li{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.lead li img{width:100%}
+.lead li b{display:block;font-size:20px;line-height:1.5;word-break:auto-phrase}
+.lead li span{display:block;margin-top:2px;word-break:auto-phrase}
 .part{margin:48px 0 0;padding-bottom:8px;border-bottom:2px solid var(--key);color:var(--key);font-weight:700}
 .q{padding:32px 0;border-bottom:1px solid var(--line)}
 .q:has(+.part),.q:has(+.send){border-bottom:0}

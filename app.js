@@ -42,12 +42,12 @@ $('form').innerHTML = SHEET.parts.map(p => `<p class="part">${esc(p.title)}</p>`
   `<section class="q"><h2><span>Q${++n}</span>${esc(q.q)}${q.fields.some(f => f.required && f.hideLabel) ? '<em class="req">必須</em>' : ''}</h2>${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ''}${q.fields.map(fieldHtml).join('')}</section>`
 ).join('')).join('') + '<div class="send"><button type="submit">回答をまとめる</button></div>';
 $('title').textContent = SHEET.title;
-$('lead').innerHTML = SHEET.lead.map(b =>
-  `<h2>${esc(b.h)}</h2>` +
-  (b.fig ? `<div class="fig">${FIG[b.fig]}</div>` : '') +
-  (b.steps ? `<ol>${b.steps.map(s => `<li>${FIG[s.fig]}<b>${esc(s.t)}</b>${s.now ? `<em>${esc(s.now)}</em>` : ''}</li>`).join('')}</ol>` : '') +
-  (b.p || []).map(t => `<p>${esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`).join('')
-).join('');
+const bold = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+$('lead').innerHTML = `<h2>${esc(SHEET.reason.h)}</h2>
+<img class="reason" src="img/reason.webp" width="1100" height="733" alt="お客様と制作者が、同じ完成イメージを思い浮かべている">
+${SHEET.reason.p.map(t => `<p>${bold(t)}</p>`).join('')}
+<h2>${esc(SHEET.flow.h)}</h2>
+<ol>${SHEET.flow.steps.map(([t, d], i) => `<li><img src="img/step${i + 1}.webp" width="440" height="400" alt=""><div><b>${i + 1}. ${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}</div></li>`).join('')}</ol>`;
 $('after').textContent = SHEET.after;
 
 // ?name=会社名 で宛名を出し、会社名欄にも入れておく
