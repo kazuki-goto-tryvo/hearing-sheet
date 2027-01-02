@@ -43,7 +43,7 @@ $('form').innerHTML = SHEET.parts.map(p => `<p class="part">${esc(p.title)}</p>`
 ).join('')).join('') + '<div class="send"><button type="submit">回答をまとめる</button></div>';
 $('title').textContent = SHEET.title;
 const bold = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-$('lead').innerHTML = `<h2>${esc(SHEET.reason.h)}</h2>
+$('lead').innerHTML = `<h2>${SHEET.reason.h.split("|").map(t => `<span>${esc(t)}</span>`).join("")}</h2>
 <img class="reason" src="img/reason.webp" width="1100" height="733" alt="お客様と制作者が、同じ完成イメージを思い浮かべている">
 ${SHEET.reason.p.map(t => `<p>${bold(t)}</p>`).join('')}
 <h2>${esc(SHEET.flow.h)}</h2>
